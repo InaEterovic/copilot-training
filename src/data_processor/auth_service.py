@@ -1,6 +1,6 @@
 """Authentication service for user validation."""
 
-import config
+from . import config
 
 
 class AuthenticationService:

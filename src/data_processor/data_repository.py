@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 from typing import List
 
-from data_item import DataItem
-import config
+from .data_item import DataItem
+from . import config
 
 
 class DataRepository:
@@ -22,6 +22,7 @@ class DataRepository:
     def _ensure_file_exists(self) -> None:
         """Create data file if it doesn't exist."""
         if not self.file_path.exists():
+            self.file_path.parent.mkdir(parents=True, exist_ok=True)
             self.file_path.write_text(json.dumps([], indent=2))
 
     def load(self) -> List[DataItem]:
@@ -43,6 +44,7 @@ class DataRepository:
         Args:
             items: List of DataItem objects to save
         """
+        self.file_path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.file_path, "w", encoding="utf-8") as f:
             data = [item.to_dict() for item in items]
             json.dump(data, f, indent=2)

@@ -65,18 +65,35 @@ This application manages data items with authentication, persistence, and a comm
 
 ```
 copilot-training/
-├── process_data.py          # Application entry point
-├── cli.py                   # CLI interface (presentation layer)
-├── data_manager.py          # Business logic orchestrator
-├── data_repository.py       # JSON persistence layer
-├── auth_service.py          # Authentication service
-├── data_item.py             # Data model (dataclass)
-├── config.py                # Configuration and constants
-├── .env                     # Environment variables (git-ignored)
-├── .env.example             # Template for .env
-├── .gitignore               # Git exclusions
-├── README.md                # This file
-└── Plan.md                  # Detailed refactoring plan
+├── src/
+│   └── data_processor/              # Main application package
+│       ├── __init__.py
+│       ├── main.py                  # Entry point with dependency initialization
+│       ├── cli.py                   # CLI interface (presentation layer)
+│       ├── data_manager.py          # Business logic orchestrator
+│       ├── data_repository.py       # JSON persistence layer
+│       ├── auth_service.py          # Authentication service
+│       ├── data_item.py             # Data model (dataclass)
+│       └── config.py                # Configuration and constants
+│
+├── tests/                           # Unit tests
+│   ├── __init__.py
+│   ├── test_data_item.py
+│   └── test_auth_service.py
+│
+├── docs/                            # Documentation
+│   ├── ARCHITECTURE.md              # Detailed architecture overview
+│   └── REFACTORING_PLAN.md          # Refactoring methodology
+│
+├── data/                            # Data directory (auto-created)
+│   └── data.json                    # Persistent data storage
+│
+├── main.py                          # Root entry point (optional convenience script)
+├── requirements.txt                 # Python dependencies
+├── .env                             # Environment variables (git-ignored)
+├── .env.example                     # Template for .env
+├── .gitignore                       # Git exclusions
+└── README.md                        # This file
 ```
 
 ## 🚀 Getting Started
@@ -104,9 +121,21 @@ copilot-training/
    # Edit .env with your credentials (if different from defaults)
    ```
 
-3. **Run the application**
+3. **Install dependencies** (optional - project mainly uses standard library)
+
    ```bash
-   python process_data.py
+   # Install testing and development tools
+   pip install -r requirements.txt
+   ```
+
+4. **Run the application**
+
+   ```bash
+   # Using the main entry point
+   python main.py
+
+   # Or directly from the package
+   python -m src.data_processor.main
    ```
 
 ## 💻 Usage
@@ -233,59 +262,87 @@ exit
 EOF
 ```
 
+## 🧪 Testing
+
+Run the included unit tests:
+
+```bash
+# Run all tests
+pytest tests/
+
+# Run with verbosity
+pytest tests/ -v
+
+# Run with coverage report
+pytest tests/ --cov=src
+```
+
+**Current Test Coverage:**
+
+- `test_data_item.py` - DataItem dataclass tests
+- `test_auth_service.py` - Authentication service tests
+
+## 📖 Documentation
+
+For detailed information, see:
+
+- **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** - Detailed architecture overview, layer explanations, and design decisions
+- **[REFACTORING_PLAN.md](docs/REFACTORING_PLAN.md)** - Complete refactoring methodology and SOLID principles implementation
+
 ## 📚 Code Organization
 
 ### Module Responsibilities
 
-**process_data.py** - Entry point
+**src/data_processor/main.py** - Entry point
 
-- Initializes dependencies
+- Initializes dependencies in correct order
 - Sets up dependency injection
 - Runs the CLI
 
-**cli.py** - User interface
+**src/data_processor/cli.py** - User interface
 
 - Handles user input/output
 - Formats data for display
 - No business logic
 
-**data_manager.py** - Business orchestrator
+**src/data_processor/data_manager.py** - Business orchestrator
 
 - Coordinates between repository and services
 - Performs business operations
 - Depends on repository and auth service
 
-**data_repository.py** - Persistence layer
+**src/data_processor/data_repository.py** - Persistence layer
 
 - Loads/saves data to JSON
 - Uses context managers for safe file I/O
 - No business logic
 
-**auth_service.py** - Authentication
+**src/data_processor/auth_service.py** - Authentication
 
 - Validates user credentials
 - Single responsibility
 
-**data_item.py** - Data model
+**src/data_processor/data_item.py** - Data model
 
 - Dataclass for type safety
 - JSON serialization/deserialization
 
-**config.py** - Configuration
+**src/data_processor/config.py** - Configuration
 
 - Centralized settings
 - Reads environment variables
+- Defines file paths and constants
 
 ## 🔄 Dependency Injection Flow
 
 ```
-main()
-  ├── DataRepository()
-  ├── AuthenticationService()
+main() [in main.py]
+  ├── DataRepository()           [Persistence]
+  ├── AuthenticationService()    [Authentication]
   │
-  └── DataManager(repository, auth_service)
+  └── DataManager(repo, auth)    [Business Logic]
       │
-      └── CLI(data_manager)
+      └── CLI(manager)           [Presentation]
           └── cli.run()
 ```
 
@@ -294,6 +351,7 @@ No dependencies are created inside classes—they're all injected. This makes th
 - **Testable**: Easy to inject mock objects
 - **Flexible**: Can swap implementations
 - **Maintainable**: Clear dependencies
+- **Loosely Coupled**: Classes don't know about each other's creation
 
 ## 📝 Original vs Refactored
 

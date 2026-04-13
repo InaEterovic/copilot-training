@@ -1,0 +1,15 @@
+# Project dependencies (minimal for this project)
+# This project uses only Python standard library, but here's the template
+# for future additions like pytest, black, pylint, etc.
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Code quality
+pylint>=2.15.0
+black>=22.0.0
+mypy>=0.990
+
+# Development
+python-dotenv>=0.20.0

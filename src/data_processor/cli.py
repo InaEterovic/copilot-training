@@ -1,7 +1,7 @@
 """Command-line interface for user interaction."""
 
-from data_manager import DataManager
-from data_item import DataItem
+from .data_manager import DataManager
+from .data_item import DataItem
 
 
 class CLI:

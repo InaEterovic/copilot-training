@@ -38,10 +38,12 @@ env/
 *.swo
 *~
 
-# Data files (optional - remove if you want to commit data.json)
+# Data files
+data/
 data.json
 data.txt
 
 # OS
 .DS_Store
 Thumbs.db
+

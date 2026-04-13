@@ -11,10 +11,10 @@ SOLID Principles Applied:
 - Dependency Inversion: All dependencies are injected, not created internally
 """
 
-from data_repository import DataRepository
-from auth_service import AuthenticationService
-from data_manager import DataManager
-from cli import CLI
+from .data_repository import DataRepository
+from .auth_service import AuthenticationService
+from .data_manager import DataManager
+from .cli import CLI
 
 
 def main() -> None:

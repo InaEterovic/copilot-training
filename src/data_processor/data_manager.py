@@ -3,10 +3,10 @@
 from datetime import datetime
 from typing import List
 
-from data_item import DataItem
-from data_repository import DataRepository
-from auth_service import AuthenticationService
-import config
+from .data_item import DataItem
+from .data_repository import DataRepository
+from .auth_service import AuthenticationService
+from . import config
 
 
 class DataManager:
